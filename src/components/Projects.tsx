@@ -25,11 +25,11 @@ export default function Projects({ onProjectSelect }: ProjectsProps) {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const categories: { id: Category; label: string; eng: string; icon: any }[] = [
-    { id: 'All', label: '全部作品', eng: 'All Works', icon: LayoutGrid },
-    { id: 'ProductDesign', label: '产品设计', eng: 'Product Design', icon: Box },
-    { id: 'GraphicDesign', label: '平面设计', eng: 'Graphic Design', icon: Layers },
-    { id: 'OtherWorks', label: '其他作品', eng: 'Other Works', icon: Palette },
+  const categories: { id: Category; label: string }[] = [
+    { id: 'All', label: '全部作品' },
+    { id: 'ProductDesign', label: '产品设计' },
+    { id: 'GraphicDesign', label: '平面设计' },
+    { id: 'OtherWorks', label: '其他作品' },
   ];
 
   const filteredProjects = selectedCategory === 'All'
@@ -145,28 +145,21 @@ export default function Projects({ onProjectSelect }: ProjectsProps) {
         </div>
 
         {/* Filter Tabs */}
-        <div className="flex flex-wrap gap-3 mb-10">
+        <div className="flex items-center gap-1.5 flex-nowrap overflow-x-auto no-scrollbar mb-8 pb-1">
           {categories.map((cat) => {
-            const Icon = cat.icon;
             const isSelected = selectedCategory === cat.id;
             return (
               <button
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`group flex items-center gap-3 px-5 py-3 border rounded-xs transition-all duration-300 cursor-pointer ${
+                className={`shrink-0 px-3.5 py-1.5 border rounded-xs font-sans text-xs font-medium transition-all duration-200 cursor-pointer ${
                   isSelected
                     ? 'bg-gray-900 border-gray-900 text-white shadow-xs'
-                    : 'bg-white border-gray-200 text-gray-600 hover:border-gray-900 hover:text-gray-900 shadow-2xs'
+                    : 'bg-white border-gray-200 text-gray-600 hover:border-gray-900 hover:text-gray-900'
                 }`}
                 id={`filter-tab-${cat.id}`}
               >
-                <Icon className={`w-4 h-4 ${isSelected ? 'text-white' : 'text-gray-400 group-hover:text-gray-900'}`} />
-                <div className="text-left">
-                  <span className="block font-sans text-xs font-semibold leading-tight">{cat.label}</span>
-                  <span className={`block font-mono text-[9px] tracking-wider uppercase leading-none mt-0.5 ${isSelected ? 'text-gray-300' : 'text-gray-400'}`}>
-                    {cat.eng}
-                  </span>
-                </div>
+                {cat.label}
               </button>
             );
           })}
@@ -237,19 +230,16 @@ export default function Projects({ onProjectSelect }: ProjectsProps) {
                 {/* Card Content */}
                 <div className="p-5 flex-1 flex flex-col justify-between">
                   <div className="space-y-3">
-                    {/* Category & Year */}
-                    <div className="flex justify-between items-center text-xs font-mono">
-                      <span className="text-gray-400 tracking-wider uppercase">
-                        {getCategoryLabel(project.category)}
-                      </span>
-                      <span className="text-gray-400 font-semibold">{project.year}</span>
-                    </div>
-
-                    {/* Title & Location */}
+                    {/* Title & Category aligned to the right edge */}
                     <div>
-                      <h3 className="font-sans text-base font-bold text-gray-900 group-hover:text-red-900 transition-colors line-clamp-1">
-                        {project.title}
-                      </h3>
+                      <div className="flex items-baseline justify-between gap-3">
+                        <h3 className="font-sans text-base font-bold text-gray-900 group-hover:text-red-900 transition-colors line-clamp-1">
+                          {project.title}
+                        </h3>
+                        <span className="shrink-0 text-xs font-mono text-gray-400 tracking-wider">
+                          {getCategoryLabel(project.category)}
+                        </span>
+                      </div>
                       <p className="font-serif italic text-[11px] text-gray-400 mt-0.5 line-clamp-1">
                         {project.englishTitle}
                       </p>

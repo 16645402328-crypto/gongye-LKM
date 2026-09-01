@@ -33,7 +33,7 @@ export default function Hero() {
               <div className="inline-flex items-center gap-2 px-3 py-1 bg-white border border-gray-200 rounded-full">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 <span className="font-mono text-[10px] tracking-widest text-gray-500 uppercase">
-                  Available for Design Projects • 2026
+                  Available for Design Projects
                 </span>
               </div>
               
@@ -155,9 +155,6 @@ export default function Hero() {
                       刘柯梦 / 设计作品集
                     </p>
                   </div>
-                  <p className="font-mono text-[10px] text-gray-400">
-                    2023 - 2026
-                  </p>
                 </div>
               </div>
             </div>
@@ -176,7 +173,6 @@ export default function Hero() {
           </div>
           <div className="flex gap-4">
             <span>LIUKEMENG</span>
-            <span>2023-2026</span>
           </div>
         </div>
       </div>
