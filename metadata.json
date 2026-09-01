@@ -1,0 +1,8 @@
+{
+  "name": "Remix 刘柯梦个人作品集",
+  "description": "工业设计个人作品集",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
