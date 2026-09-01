@@ -25,11 +25,11 @@ export default function Projects({ onProjectSelect }: ProjectsProps) {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const categories: { id: Category; label: string }[] = [
-    { id: 'All', label: '全部作品' },
-    { id: 'ProductDesign', label: '产品设计' },
-    { id: 'GraphicDesign', label: '平面设计' },
-    { id: 'OtherWorks', label: '其他作品' },
+  const categories: { id: Category; label: string; eng: string; icon: any }[] = [
+    { id: 'All', label: '全部作品', eng: 'All Works', icon: LayoutGrid },
+    { id: 'ProductDesign', label: '产品设计', eng: 'Product Design', icon: Box },
+    { id: 'GraphicDesign', label: '平面设计', eng: 'Graphic Design', icon: Layers },
+    { id: 'OtherWorks', label: '其他作品', eng: 'Other Works', icon: Palette },
   ];
 
   const filteredProjects = selectedCategory === 'All'
@@ -144,22 +144,29 @@ export default function Projects({ onProjectSelect }: ProjectsProps) {
           </h2>
         </div>
 
-        {/* Filter Tabs */}
-        <div className="flex items-center gap-1.5 flex-nowrap overflow-x-auto no-scrollbar mb-8 pb-1">
+        {/* Filter Tabs (Hidden on mobile) */}
+        <div className="hidden sm:flex flex-wrap gap-3 mb-10">
           {categories.map((cat) => {
+            const Icon = cat.icon;
             const isSelected = selectedCategory === cat.id;
             return (
               <button
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`shrink-0 px-3.5 py-1.5 border rounded-xs font-sans text-xs font-medium transition-all duration-200 cursor-pointer ${
+                className={`group flex items-center gap-3 px-5 py-3 border rounded-xs transition-all duration-300 cursor-pointer ${
                   isSelected
                     ? 'bg-gray-900 border-gray-900 text-white shadow-xs'
-                    : 'bg-white border-gray-200 text-gray-600 hover:border-gray-900 hover:text-gray-900'
+                    : 'bg-white border-gray-200 text-gray-600 hover:border-gray-900 hover:text-gray-900 shadow-2xs'
                 }`}
                 id={`filter-tab-${cat.id}`}
               >
-                {cat.label}
+                <Icon className={`w-4 h-4 ${isSelected ? 'text-white' : 'text-gray-400 group-hover:text-gray-900'}`} />
+                <div className="text-left">
+                  <span className="block font-sans text-xs font-semibold leading-tight">{cat.label}</span>
+                  <span className={`block font-mono text-[9px] tracking-wider uppercase leading-none mt-0.5 ${isSelected ? 'text-gray-300' : 'text-gray-400'}`}>
+                    {cat.eng}
+                  </span>
+                </div>
               </button>
             );
           })}
