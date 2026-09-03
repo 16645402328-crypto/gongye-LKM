@@ -5,6 +5,8 @@ export interface ProjectSlideItem {
   subtitle: string;
   image: string;
   alt: string;
+  type?: 'image' | 'video';
+  video?: string;
 }
 
 export const getProjectSlideImages = (project: Project): ProjectSlideItem[] => {
@@ -36,24 +38,36 @@ export const getProjectSlideImages = (project: Project): ProjectSlideItem[] => {
         { title: '作品排版图', subtitle: 'Portfolio Sheet', image: '/12-2.jpg', alt: '12-2' },
       ];
 
-    case '04': // 又见毗卢
+    case '04': // 口袋伙伴 (手表界面设计)
+      return [
+        {
+          title: '手表交互动态演示',
+          subtitle: 'Interactive Motion Showcase',
+          image: '/1.png',
+          alt: '口袋伙伴手表交互动态演示',
+          type: 'video',
+          video: '/口袋伙伴.mp4',
+        },
+      ];
+
+    case '05': // 又见毗卢
       return [
         { title: '总效果图', subtitle: 'Overall Perspective', image: '/05-4.jpg', alt: '05-4' },
       ];
 
-    case '05': // 光语童匣 (奇遇小光包装与广告视觉)
+    case '06': // 光语童匣 (奇遇小光包装与广告视觉)
       return [
         { title: '包装结构与视觉系统', subtitle: 'Packaging Structure & Visual System', image: '/奇遇小光包装-1.jpg', alt: '奇遇小光包装-1' },
         { title: '商业广告与宣传海报', subtitle: 'Commercial Advertising & Visuals', image: '/奇遇小光广告.jpg', alt: '奇遇小光广告' },
       ];
 
-    case '06': // 瞬时华彩
+    case '07': // 瞬时华彩
       return [
         { title: '作品排版图 1', subtitle: 'Portfolio Sheet 1', image: '/07-2.jpg', alt: '07-2' },
         { title: '作品排版图 2', subtitle: 'Portfolio Sheet 2', image: '/7-3.jpg', alt: '7-3' },
       ];
 
-    case '07': // 心相山水
+    case '08': // 心相山水
       return [
         { title: '手绘作品', subtitle: 'Art Practice', image: '/08-2.jpg', alt: '08-2' },
       ];

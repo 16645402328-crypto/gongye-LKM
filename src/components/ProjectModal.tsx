@@ -131,20 +131,42 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               {slideImages.map((slide, idx) => (
                 <div key={idx} className="bg-white border border-gray-200 rounded-sm shadow-xs overflow-hidden">
                   <div className="bg-gray-50 px-3 py-2 border-b border-gray-100 flex items-center justify-between">
-                    <span className="font-sans text-xs font-bold text-gray-800">
-                      {idx + 1}. {slide.title}
-                    </span>
-                    <span className="font-mono text-[10px] text-gray-400">
-                      {idx + 1} / {slideImages.length}
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <span className="font-sans text-xs font-bold text-gray-800">
+                        {slideImages.length > 1 ? `${idx + 1}. ${slide.title}` : slide.title}
+                      </span>
+                      {slide.type === 'video' && (
+                        <span className="px-1.5 py-0.5 bg-emerald-100 text-emerald-700 font-mono text-[9px] rounded-xs font-semibold">
+                          MP4 动画演示
+                        </span>
+                      )}
+                    </div>
+                    {slideImages.length > 1 && (
+                      <span className="font-mono text-[10px] text-gray-400">
+                        {idx + 1} / {slideImages.length}
+                      </span>
+                    )}
                   </div>
                   <div className="p-1 sm:p-2 bg-white flex justify-center items-center">
-                    <SafeImage
-                      src={slide.image}
-                      alt={slide.alt || slide.title}
-                      className="w-full h-auto object-contain block rounded-xs"
-                      referrerPolicy="no-referrer"
-                    />
+                    {slide.type === 'video' || slide.video ? (
+                      <video
+                        src={slide.video || slide.image}
+                        poster={slide.image}
+                        controls
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        className="w-full h-auto max-h-[75vh] object-contain block rounded-xs bg-black"
+                      />
+                    ) : (
+                      <SafeImage
+                        src={slide.image}
+                        alt={slide.alt || slide.title}
+                        className="w-full h-auto object-contain block rounded-xs"
+                        referrerPolicy="no-referrer"
+                      />
+                    )}
                   </div>
                 </div>
               ))}

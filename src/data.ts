@@ -178,6 +178,41 @@ export const projects: Project[] = [
   {
     id: '04',
     number: '04',
+    title: '口袋伙伴',
+    englishTitle: 'Pocket Pal - Smartwatch UI/UX Design',
+    category: 'ProductDesign',
+    location: '儿童与青少年智能穿戴手表界面设计',
+    englishLocation: 'Smartwatch UI/UX & Emotional Wearable Interface Design',
+    description: '专为年轻用户与儿童打造的“口袋伙伴”智能手表交互系统。以趣味微动效、拟人化虚拟伙伴陪伴、健康运动打卡与亲子即时互联为核心，构建温润、易用且富有生命力的小屏穿戴人机交互体验。',
+    englishDescription: 'An interactive smartwatch UI/UX system crafted for young users. Featuring a playful virtual companion, vibrant micro-animations, health habit tracking, and seamless family connectivity.',
+    image: '/1.png',
+    year: '2026',
+    tags: ['产品设计', '手表UI设计', '智能穿戴', '交互设计', '微动效', 'UI/UX'],
+    details: {
+      overview: '“口袋伙伴”是一款将情感化陪伴与健康习惯养成深度融合的智能手表交互系统。针对小屏穿戴设备的显示边界与儿童指尖触控特征，提炼大字号层级、拟态圆角色块与高灵敏手势反馈；通过“桌面动态宠物蛋/虚拟伙伴”的主题设计，赋予时间流逝、步数达标、心率提醒以生动的视觉反馈，并搭配全套高保真动态演示动画。',
+      enOverview: 'Pocket Pal is an emotional smartwatch interface design that balances playful companion interactions with daily habit formation for children and youth. Optimized for compact screen real estate with fluid gesture controls and lively micro-animations.',
+      analysis: [
+        '小屏触控人机工学与视觉视距：基于手表 1.4-1.78 英寸微型表盘视域，建立 44px+ 黄金指尖触控热区与高饱和对比度色彩阶梯，确保户外强光下清晰可读。',
+        '儿童心理与情感化陪伴机制：将冷冰冰的数字指标（如步数、饮水、睡眠）转变为与“口袋伙伴”虚拟宠物的互动喂养与进化成长，激发主动健康习惯。',
+        '手势流与微交互反馈：设计“上滑快捷控制台、下滑消息通知、左滑健康环、右滑伙伴空间”的直觉手势动线，配合触觉振动反馈形成闭环。'
+      ],
+      strategies: [
+        '低认知负荷的模块化胶囊卡片：采用大圆角胶囊组件组织日程提醒与亲子通话，单屏仅呈现最核心的单一操作，避免误触与视觉过载。',
+        '拟人化多模态微动效体系：制作全套手表端关键帧动态演绎（开机、伙伴喜怒哀乐、运动激励勋章、电量预警），赋予界面呼吸感与生命力。',
+        '全套落地演示交付：输出涵盖核心功能展板、组件规范与 50+ 秒完整交互流程的高清实机动态演示动画。'
+      ],
+      indicators: [
+        { label: '设计平台', value: '智能手表 OS / 穿戴触控屏 (Wearable Watch UI)' },
+        { label: '表盘规格', value: '410 × 502 px / 326 ppi 超视网膜 AMOLED' },
+        { label: '交互动效', value: '60fps 关键帧微动效 / 手势物理阻尼系统' },
+        { label: '核心模块', value: '表盘主屏、伙伴空间、运动健康、亲子互联、任务勋章' },
+        { label: '交付成果', value: '手表交互动态演示 (MP4 60fps 全流程实机演示)' }
+      ]
+    }
+  },
+  {
+    id: '05',
+    number: '05',
     title: '又见毗卢',
     englishTitle: 'Echoes of Pilu',
     category: 'GraphicDesign',
@@ -211,8 +246,8 @@ export const projects: Project[] = [
     }
   },
   {
-    id: '05',
-    number: '05',
+    id: '06',
+    number: '06',
     title: '光语童匣',
     englishTitle: 'LumiBox - Packaging & Advertising Design',
     category: 'GraphicDesign',
@@ -249,8 +284,8 @@ export const projects: Project[] = [
     }
   },
   {
-    id: '06',
-    number: '06',
+    id: '07',
+    number: '07',
     title: '瞬时华彩',
     englishTitle: 'Fleeting Splendor',
     category: 'OtherWorks',
@@ -284,8 +319,8 @@ export const projects: Project[] = [
     }
   },
   {
-    id: '07',
-    number: '07',
+    id: '08',
+    number: '08',
     title: '心相山水',
     englishTitle: 'Imagery Landscapes',
     category: 'OtherWorks',

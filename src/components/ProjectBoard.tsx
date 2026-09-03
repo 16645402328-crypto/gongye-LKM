@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronLeft, ChevronRight, Layers } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Layers, Film } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import SafeImage from './SafeImage';
 import { Project } from '../types';
@@ -18,14 +18,30 @@ export default function ProjectBoard({ project }: ProjectBoardProps) {
   const slides = slideItems.map((item) => ({
     title: item.title,
     subtitle: item.subtitle,
+    type: item.type || 'image',
     render: () => (
       <div className="h-full w-full flex flex-col justify-center items-center p-1 sm:p-2 bg-white">
-        <SafeImage 
-          src={item.image} 
-          alt={item.alt} 
-          className="w-full max-w-full h-auto max-h-[74vh] md:max-h-[80vh] object-contain block rounded-sm shadow-xs" 
-          referrerPolicy="no-referrer" 
-        />
+        {item.type === 'video' || item.video ? (
+          <div className="w-full h-full flex flex-col items-center justify-center p-1 sm:p-2">
+            <video 
+              src={item.video || item.image}
+              poster={item.image}
+              controls
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="w-auto max-w-full h-auto max-h-[72vh] md:max-h-[78vh] object-contain block rounded-sm shadow-md bg-black"
+            />
+          </div>
+        ) : (
+          <SafeImage 
+            src={item.image} 
+            alt={item.alt} 
+            className="w-full max-w-full h-auto max-h-[74vh] md:max-h-[80vh] object-contain block rounded-sm shadow-xs" 
+            referrerPolicy="no-referrer" 
+          />
+        )}
       </div>
     )
   }));
@@ -65,10 +81,19 @@ export default function ProjectBoard({ project }: ProjectBoardProps) {
       <div className="shrink-0 flex justify-between items-center bg-gray-50/90 border border-gray-200 px-4 py-2 rounded-sm">
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2">
-            <Layers className="w-4 h-4 text-gray-700" />
+            {slides[currentSlide]?.type === 'video' ? (
+              <Film className="w-4 h-4 text-emerald-600" />
+            ) : (
+              <Layers className="w-4 h-4 text-gray-700" />
+            )}
             <span className="font-mono text-xs md:text-sm font-semibold text-gray-800 uppercase tracking-widest">
-              PORTFOLIO SHEET
+              {slides[currentSlide]?.type === 'video' ? 'DEMO ANIMATION' : 'PORTFOLIO SHEET'}
             </span>
+            {slides[currentSlide]?.type === 'video' && (
+              <span className="hidden sm:inline-block px-1.5 py-0.5 bg-emerald-100 text-emerald-700 font-mono text-[10px] rounded-xs font-semibold">
+                MP4 交互动画
+              </span>
+            )}
           </div>
           <span className="hidden sm:inline-block w-px h-3.5 bg-gray-300" />
           <div className="hidden sm:flex items-center gap-1.5 font-sans">
