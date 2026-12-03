@@ -65,39 +65,35 @@ export const projects: Project[] = [
   {
     id: '01',
     number: '01',
-    title: '奇遇小光',
-    englishTitle: 'LumiQuest - Smart Companion Light',
+    title: '口袋伙伴',
+    englishTitle: 'Pocket Pal - Smartwatch UI/UX Design',
     category: 'ProductDesign',
-    location: '交互式儿童情感陪伴与助眠夜灯设计',
-    englishLocation: 'Interactive Children’s Emotional Companion & Sleep Aid Lamp',
-    description: '专为儿童设计的智能情感陪伴夜灯。采用仿生圆润形态与食品级亲肤硅胶，融合护眼调光、拍捏交互、声控陪伴与睡眠引导，为孩子营造安全温馨的就寝与成长氛围。',
-    englishDescription: 'An interactive smart companion night light tailored for children. Featuring organic biomimetic contours and skin-friendly food-grade silicone, it integrates eye-friendly ambient lighting, tap-to-dim interaction, voice companionship, and healthy sleep routines.',
-    image: '/儿童夜灯 (1).jpg',
+    location: '儿童与青少年智能穿戴手表界面设计',
+    englishLocation: 'Smartwatch UI/UX & Emotional Wearable Interface Design',
+    description: '专为年轻用户与儿童打造的“口袋伙伴”智能手表交互系统。以趣味微动效、拟人化虚拟伙伴陪伴、健康运动打卡与亲子即时互联为核心，构建温润、易用且富有生命力的小屏穿戴人机交互体验。',
+    englishDescription: 'An interactive smartwatch UI/UX system crafted for young users. Featuring a playful virtual companion, vibrant micro-animations, health habit tracking, and seamless family connectivity.',
+    image: '/1.png',
     year: '2026',
-    tags: ['产品设计', '智能硬件', '儿童人机工学', '情感化交互', 'CMF工艺'],
+    tags: ['产品设计', '手表UI设计', '智能穿戴', '交互设计', '微动效', 'UI/UX'],
     details: {
-      overview: '本设计立足于儿童夜间情感诉求与睡眠健康，通过温暖童趣的造型语言、安全的食品级硅胶材质和智能软硬件交互，消除孩子对黑暗的恐惧。支持触控捏拍调光、温湿度感知、智能语音故事播报与渐暗助眠模式，是兼具实用照明与情感疗愈的儿童成长伙伴。',
-      enOverview: 'Designed to address children’s nighttime emotional security and healthy sleep patterns. Through gentle organic styling, food-grade safe silicone, and intuitive sensory interactions, it mitigates fear of the dark while providing progressive dimming, lullabies, and smart ambient sensing.',
+      overview: '“口袋伙伴”是一款将情感化陪伴与健康习惯养成深度融合的智能手表交互系统。针对小屏穿戴设备的显示边界与儿童指尖触控特征，提炼大字号层级、拟态圆角色块与高灵敏手势反馈；通过“桌面动态宠物蛋/虚拟伙伴”的主题设计，赋予时间流逝、步数达标、心率提醒以生动的视觉反馈，并搭配全套高保真动态演示动画。',
+      enOverview: 'Pocket Pal is an emotional smartwatch interface design that balances playful companion interactions with daily habit formation for children and youth. Optimized for compact screen real estate with fluid gesture controls and lively micro-animations.',
       analysis: [
-        '儿童人机工程与抓握尺度分析：针对儿童小手掌的握力与弧度进行反复模型打样，尺寸定在115mm×110mm×140mm，边角全倒圆无锐角，重约285g，便于儿童抱持与床头摆放。',
-        '视觉光健康与生理节律分析：采用无蓝光、无频闪的RG0级护眼LED光源，色温在1800K-3000K无级调节，夜间开启暖橙微光不抑制褪黑素分泌，呵护儿童视力发育。',
-        '材质安全性与触觉交互：外壳选用食品级液态硅胶（BPA Free），具备IP65防尘抗摔性能；内部置入高灵敏度压力传感器，支持拍打/捏捏变色调光，提供解压与童趣互动。',
-        '智能情境与睡眠引导：结合低功耗蓝牙与Wi-Fi双模芯片，支持手机App自定义睡眠作息、早晨唤醒闹钟、定时呼吸灯律动及白噪音陪伴。'
+        '小屏触控人机工学与视觉视距：基于手表 1.4-1.78 英寸微型表盘视域，建立 44px+ 黄金指尖触控热区与高饱和对比度色彩阶梯，确保户外强光下清晰可读。',
+        '儿童心理与情感化陪伴机制：将冷冰冰的数字指标（如步数、饮水、睡眠）转变为与“口袋伙伴”虚拟宠物的互动喂养与进化成长，激发主动健康习惯。',
+        '手势流与微交互反馈：设计“上滑快捷控制台、下滑消息通知、左滑健康环、右滑伙伴空间”的直觉手势动线，配合触觉振动反馈形成闭环。'
       ],
       strategies: [
-        '形态仿生与去棱角化：提炼软萌温和的有机生物形态，大曲率弧面消除儿童触碰划伤隐患，传递亲近与安全感。',
-        '模块化结构分层设计：顶部软胶发光层、中部微型PCBA控制模组、底部无线充电阻燃底座，三层嵌套式结构方便无损拆装检修与环保回收。',
-        '多模态交互体验体系：融合拍打感应（微触/重按变色）、语音交互唤醒（讲故事/放儿歌）、以及APP远程看护设定，满足儿童与家长的双重诉求。',
-        'CMF工艺精细化选配：柔雾哑光亲肤涂层防尘防污渍，搭配低饱和马卡龙暖色系，兼具耐脏与现代家居美学质感。'
+        '低认知负荷的模块化胶囊卡片：采用大圆角胶囊组件组织日程提醒与亲子通话，单屏仅呈现最核心的单一操作，避免误触与视觉过载。',
+        '拟人化多模态微动效体系：制作全套手表端关键帧动态演绎（开机、伙伴喜怒哀乐、运动激励勋章、电量预警），赋予界面呼吸感与生命力。',
+        '全套落地演示交付：输出涵盖核心功能展板、组件规范与 50+ 秒完整交互流程的高清实机动态演示动画。'
       ],
       indicators: [
-        { label: '产品尺寸', value: '115mm × 110mm × 140mm' },
-        { label: '整机净重', value: '约 285g' },
-        { label: '主要材质', value: '食品级液态硅胶 + 阻燃ABS/PC + 环保铝合金' },
-        { label: '电池与续航', value: '2500mAh 锂电池 / 低亮度可持续点亮 36+ 小时' },
-        { label: '光源参数', value: 'RG0豁免级低蓝光护眼LED (1800K-3000K, Ra≥95)' },
-        { label: '通信与交互', value: 'BLE 5.2 + 2.4G Wi-Fi / 压感震动感应 / 语音播报' },
-        { label: '充电方式', value: '磁吸无线底座 / Type-C 应急接口 (5V/2A)' }
+        { label: '设计平台', value: '智能手表 OS / 穿戴触控屏 (Wearable Watch UI)' },
+        { label: '表盘规格', value: '410 × 502 px / 326 ppi 超视网膜 AMOLED' },
+        { label: '交互动效', value: '60fps 关键帧微动效 / 手势物理阻尼系统' },
+        { label: '核心模块', value: '表盘主屏、伙伴空间、运动健康、亲子互联、任务勋章' },
+        { label: '交付成果', value: '手表交互动态演示 (MP4 60fps 全流程实机演示)' }
       ]
     }
   },
@@ -178,35 +174,39 @@ export const projects: Project[] = [
   {
     id: '04',
     number: '04',
-    title: '口袋伙伴',
-    englishTitle: 'Pocket Pal - Smartwatch UI/UX Design',
+    title: '奇遇小光',
+    englishTitle: 'LumiQuest - Smart Companion Light',
     category: 'ProductDesign',
-    location: '儿童与青少年智能穿戴手表界面设计',
-    englishLocation: 'Smartwatch UI/UX & Emotional Wearable Interface Design',
-    description: '专为年轻用户与儿童打造的“口袋伙伴”智能手表交互系统。以趣味微动效、拟人化虚拟伙伴陪伴、健康运动打卡与亲子即时互联为核心，构建温润、易用且富有生命力的小屏穿戴人机交互体验。',
-    englishDescription: 'An interactive smartwatch UI/UX system crafted for young users. Featuring a playful virtual companion, vibrant micro-animations, health habit tracking, and seamless family connectivity.',
-    image: '/1.png',
+    location: '交互式儿童情感陪伴与助眠夜灯设计',
+    englishLocation: 'Interactive Children’s Emotional Companion & Sleep Aid Lamp',
+    description: '专为儿童设计的智能情感陪伴夜灯。采用仿生圆润形态与食品级亲肤硅胶，融合护眼调光、拍捏交互、声控陪伴与睡眠引导，为孩子营造安全温馨的就寝与成长氛围。',
+    englishDescription: 'An interactive smart companion night light tailored for children. Featuring organic biomimetic contours and skin-friendly food-grade silicone, it integrates eye-friendly ambient lighting, tap-to-dim interaction, voice companionship, and healthy sleep routines.',
+    image: '/儿童夜灯 (1).jpg',
     year: '2026',
-    tags: ['产品设计', '手表UI设计', '智能穿戴', '交互设计', '微动效', 'UI/UX'],
+    tags: ['产品设计', '智能硬件', '儿童人机工学', '情感化交互', 'CMF工艺'],
     details: {
-      overview: '“口袋伙伴”是一款将情感化陪伴与健康习惯养成深度融合的智能手表交互系统。针对小屏穿戴设备的显示边界与儿童指尖触控特征，提炼大字号层级、拟态圆角色块与高灵敏手势反馈；通过“桌面动态宠物蛋/虚拟伙伴”的主题设计，赋予时间流逝、步数达标、心率提醒以生动的视觉反馈，并搭配全套高保真动态演示动画。',
-      enOverview: 'Pocket Pal is an emotional smartwatch interface design that balances playful companion interactions with daily habit formation for children and youth. Optimized for compact screen real estate with fluid gesture controls and lively micro-animations.',
+      overview: '本设计立足于儿童夜间情感诉求与睡眠健康，通过温暖童趣的造型语言、安全的食品级硅胶材质和智能软硬件交互，消除孩子对黑暗的恐惧。支持触控捏拍调光、温湿度感知、智能语音故事播报与渐暗助眠模式，是兼具实用照明与情感疗愈的儿童成长伙伴。',
+      enOverview: 'Designed to address children’s nighttime emotional security and healthy sleep patterns. Through gentle organic styling, food-grade safe silicone, and intuitive sensory interactions, it mitigates fear of the dark while providing progressive dimming, lullabies, and smart ambient sensing.',
       analysis: [
-        '小屏触控人机工学与视觉视距：基于手表 1.4-1.78 英寸微型表盘视域，建立 44px+ 黄金指尖触控热区与高饱和对比度色彩阶梯，确保户外强光下清晰可读。',
-        '儿童心理与情感化陪伴机制：将冷冰冰的数字指标（如步数、饮水、睡眠）转变为与“口袋伙伴”虚拟宠物的互动喂养与进化成长，激发主动健康习惯。',
-        '手势流与微交互反馈：设计“上滑快捷控制台、下滑消息通知、左滑健康环、右滑伙伴空间”的直觉手势动线，配合触觉振动反馈形成闭环。'
+        '儿童人机工程与抓握尺度分析：针对儿童小手掌的握力与弧度进行反复模型打样，尺寸定在115mm×110mm×140mm，边角全倒圆无锐角，重约285g，便于儿童抱持与床头摆放。',
+        '视觉光健康与生理节律分析：采用无蓝光、无频闪的RG0级护眼LED光源，色温在1800K-3000K无级调节，夜间开启暖橙微光不抑制褪黑素分泌，呵护儿童视力发育。',
+        '材质安全性与触觉交互：外壳选用食品级液态硅胶（BPA Free），具备IP65防尘抗摔性能；内部置入高灵敏度压力传感器，支持拍打/捏捏变色调光，提供解压与童趣互动。',
+        '智能情境与睡眠引导：结合低功耗蓝牙与Wi-Fi双模芯片，支持手机App自定义睡眠作息、早晨唤醒闹钟、定时呼吸灯律动及白噪音陪伴。'
       ],
       strategies: [
-        '低认知负荷的模块化胶囊卡片：采用大圆角胶囊组件组织日程提醒与亲子通话，单屏仅呈现最核心的单一操作，避免误触与视觉过载。',
-        '拟人化多模态微动效体系：制作全套手表端关键帧动态演绎（开机、伙伴喜怒哀乐、运动激励勋章、电量预警），赋予界面呼吸感与生命力。',
-        '全套落地演示交付：输出涵盖核心功能展板、组件规范与 50+ 秒完整交互流程的高清实机动态演示动画。'
+        '形态仿生与去棱角化：提炼软萌温和的有机生物形态，大曲率弧面消除儿童触碰划伤隐患，传递亲近与安全感。',
+        '模块化结构分层设计：顶部软胶发光层、中部微型PCBA控制模组、底部无线充电阻燃底座，三层嵌套式结构方便无损拆装检修与环保回收。',
+        '多模态交互体验体系：融合拍打感应（微触/重按变色）、语音交互唤醒（讲故事/放儿歌）、以及APP远程看护设定，满足儿童与家长的双重诉求。',
+        'CMF工艺精细化选配：柔雾哑光亲肤涂层防尘防污渍，搭配低饱和马卡龙暖色系，兼具耐脏与现代家居美学质感。'
       ],
       indicators: [
-        { label: '设计平台', value: '智能手表 OS / 穿戴触控屏 (Wearable Watch UI)' },
-        { label: '表盘规格', value: '410 × 502 px / 326 ppi 超视网膜 AMOLED' },
-        { label: '交互动效', value: '60fps 关键帧微动效 / 手势物理阻尼系统' },
-        { label: '核心模块', value: '表盘主屏、伙伴空间、运动健康、亲子互联、任务勋章' },
-        { label: '交付成果', value: '手表交互动态演示 (MP4 60fps 全流程实机演示)' }
+        { label: '产品尺寸', value: '115mm × 110mm × 140mm' },
+        { label: '整机净重', value: '约 285g' },
+        { label: '主要材质', value: '食品级液态硅胶 + 阻燃ABS/PC + 环保铝合金' },
+        { label: '电池与续航', value: '2500mAh 锂电池 / 低亮度可持续点亮 36+ 小时' },
+        { label: '光源参数', value: 'RG0豁免级低蓝光护眼LED (1800K-3000K, Ra≥95)' },
+        { label: '通信与交互', value: 'BLE 5.2 + 2.4G Wi-Fi / 压感震动感应 / 语音播报' },
+        { label: '充电方式', value: '磁吸无线底座 / Type-C 应急接口 (5V/2A)' }
       ]
     }
   },
