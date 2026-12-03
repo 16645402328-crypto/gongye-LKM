@@ -4,6 +4,7 @@ import { Project } from '../types';
 import ProjectBoard from './ProjectBoard';
 import SafeImage from './SafeImage';
 import { getProjectSlideImages } from '../utils/projectSlides';
+import { resolveAssetUrl } from '../utils/assetPath';
 
 interface ProjectModalProps {
   project: Project | null;
@@ -150,8 +151,8 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   <div className="p-1 sm:p-2 bg-white flex justify-center items-center">
                     {slide.type === 'video' || slide.video ? (
                       <video
-                        src={slide.video || slide.image}
-                        poster={slide.image}
+                        src={resolveAssetUrl(slide.video || slide.image)}
+                        poster={resolveAssetUrl(slide.image)}
                         controls
                         autoPlay
                         muted

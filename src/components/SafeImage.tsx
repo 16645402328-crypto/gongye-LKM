@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { RefreshCw, UploadCloud, ZoomIn, ZoomOut, Maximize2, X, RotateCcw, Move } from 'lucide-react';
+import { resolveAssetUrl } from '../utils/assetPath';
 
 interface SafeImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   src?: string;
@@ -11,12 +12,13 @@ interface SafeImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
 }
 
 export default function SafeImage({ src, alt, className, fallbackTitle, interactive = true, ...props }: SafeImageProps) {
+  const resolvedSrc = resolveAssetUrl(src);
   const [hasError, setHasError] = useState(false);
 
   // Reset error state when src changes
   useEffect(() => {
     setHasError(false);
-  }, [src]);
+  }, [resolvedSrc]);
   
   // Inline Zoom States
   const [zoom, setZoom] = useState(1);
@@ -43,7 +45,7 @@ export default function SafeImage({ src, alt, className, fallbackTitle, interact
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isFullscreen]);
 
-  if (hasError || !src) {
+  if (hasError || !resolvedSrc) {
     return (
       <div className="w-full min-h-[260px] flex flex-col justify-center items-center p-6 bg-gray-50 border border-dashed border-gray-200 rounded-sm text-center">
         <div className="p-3 bg-gray-100 rounded-full mb-3">
@@ -72,7 +74,7 @@ export default function SafeImage({ src, alt, className, fallbackTitle, interact
   if (!interactive) {
     return (
       <img
-        src={src}
+        src={resolvedSrc}
         alt={alt}
         className={className}
         onError={() => setHasError(true)}
@@ -186,7 +188,7 @@ export default function SafeImage({ src, alt, className, fallbackTitle, interact
       >
         {/* The Actual Image */}
         <img
-          src={src}
+          src={resolvedSrc}
           alt={alt}
           className={`${className} transition-transform duration-200 ease-out`}
           style={{
@@ -271,7 +273,7 @@ export default function SafeImage({ src, alt, className, fallbackTitle, interact
             onClick={e => e.stopPropagation()}
           >
             <img
-              src={src}
+              src={resolvedSrc}
               alt={alt}
               draggable={false}
               className="max-w-[90%] max-h-[85%] object-contain select-none transition-transform duration-75 ease-out rounded-xs"

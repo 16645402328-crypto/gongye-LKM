@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import SafeImage from './SafeImage';
 import { Project } from '../types';
 import { getProjectSlideImages } from '../utils/projectSlides';
+import { resolveAssetUrl } from '../utils/assetPath';
 
 interface ProjectBoardProps {
   project: Project;
@@ -24,8 +25,8 @@ export default function ProjectBoard({ project }: ProjectBoardProps) {
         {item.type === 'video' || item.video ? (
           <div className="w-full h-full flex flex-col items-center justify-center p-1 sm:p-2">
             <video 
-              src={item.video || item.image}
-              poster={item.image}
+              src={resolveAssetUrl(item.video || item.image)}
+              poster={resolveAssetUrl(item.image)}
               controls
               autoPlay
               muted
